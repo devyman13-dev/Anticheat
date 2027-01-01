@@ -1,0 +1,28 @@
+# AntiCheat settings. Run /ac reload after editing.
+
+# Only count attacks on players (false = mobs count too, handy for testing)
+players-only: true
+
+checks:
+  hit-streak:
+    enabled: true
+    # Flag after this many attacks in a row without one missed swing,
+    # then again every time the streak grows by this many
+    hits: 15
+    # Seconds without attacking before the streak starts over
+    reset-after-seconds: 10
+
+  same-delay:
+    enabled: true
+    # How many of the most recent delays between attacks to look at
+    sample-size: 10
+    # Flag when this many of them are the same
+    min-matching: 8
+    # How far apart (in ticks, 1 tick = 50ms) still counts as the same
+    tolerance-ticks: 0
+    # Longer gaps than this are a new fight, not a delay
+    max-gap-ticks: 40
+
+alerts:
+  format: "&8[&cAC&8] &f%player% &7failed &c%check% &8(&7%detail%&8) &7VL &c%vl% &8| &7ping %ping%ms"
+  log-to-console: true

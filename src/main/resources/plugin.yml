@@ -1,0 +1,22 @@
+name: AntiCheat
+version: 0.1.0
+main: dev.devy.anticheat.AntiCheatPlugin
+api-version: '1.21'
+softdepend: [LuckPerms]
+
+commands:
+  anticheat:
+    description: AntiCheat controls
+    aliases: [ac]
+    usage: /anticheat <alerts|reload>
+
+permissions:
+  anticheat.alerts:
+    description: Receive cheat alerts and toggle them
+    default: op
+  anticheat.admin:
+    description: Reload the config
+    default: op
+  anticheat.bypass:
+    description: Not checked at all
+    default: false
