@@ -102,6 +102,15 @@ checks:
     enabled: true
     buffer: 2
 
+# Fake ores buried in rock, visible only with x-ray
+antixray:
+  enabled: true
+  radius: 32
+  ores-per-player: 400
+  # Flag a player who digs this many former fake ores within the last "window" rock blocks
+  flag-after: 6
+  window: 200
+
 alerts:
   format: "&8[&cAC&8] &f%player% &7failed &c%check% &8(&7%detail%&8) &7VL &c%vl% &8| &7ping %ping%ms"
   log-to-console: true

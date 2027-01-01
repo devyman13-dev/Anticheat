@@ -52,6 +52,7 @@ public final class AntiCheatPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MovementListener(this), this);
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
         getServer().getPluginManager().registerEvents(new WorldListener(this), this);
+        getServer().getPluginManager().registerEvents(new AntiXray(this), this);
     }
 
     void flag(Player suspect, String check, String detail) {

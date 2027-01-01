@@ -21,6 +21,7 @@ Ops have both by default. `anticheat.bypass` skips all checks for a player.
 | TriggerBot | hit streak, repeated delay, instant cooldown hits |
 | Combat | jump reset, reach, aim angle, multi-target, autoclicker, criticals, autototem, anti-knockback |
 | Movement | flight, speed, noslow, nofall, jesus, spider, step, timer |
+| X-ray | fake ores, flags players who dig to them |
 | World | fastbreak, nuker, fastplace, scaffold, fastuse, fastbow, cheststealer |
 
 A flag is a reason to watch a player, not proof. Alerts only: nobody is kicked or banned.
