@@ -118,7 +118,8 @@ client-info:
   names:
     lunarclient: "Lunar Client"
     badlion: "Badlion"
-    feather: "Feather"
+    dawn: "Dawn Client"
+    feather: "Dawn Client"
     labymod: "LabyMod"
     neoforge: "NeoForge"
     forge: "Forge"

@@ -1,5 +1,5 @@
 name: AntiCheat
-version: 0.4.0
+version: 0.4.1
 main: dev.devy.anticheat.AntiCheatPlugin
 api-version: '1.21.4'
 softdepend: [LuckPerms]
