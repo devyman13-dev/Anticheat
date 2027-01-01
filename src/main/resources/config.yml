@@ -23,6 +23,85 @@ checks:
     # Longer gaps than this are a new fight, not a delay
     max-gap-ticks: 40
 
+  cooldown-timing:
+    enabled: true
+    sample-size: 10
+    min-matching: 8
+
+  jump-reset:
+    enabled: true
+    # Perfect jumps needed out of the last sample-size knockbacks
+    sample-size: 8
+    min-matching: 8
+
+  # For the checks below, buffer = suspicious events needed before staff are alerted
+  flight:
+    enabled: true
+    buffer: 5
+  speed:
+    enabled: true
+    buffer: 3
+  noslow:
+    enabled: true
+    buffer: 8
+  nofall:
+    enabled: true
+    buffer: 3
+  jesus:
+    enabled: true
+    buffer: 15
+  spider:
+    enabled: true
+    buffer: 2
+  step:
+    enabled: true
+    buffer: 2
+  velocity:
+    enabled: true
+    buffer: 4
+  timer:
+    enabled: true
+    buffer: 3
+  reach:
+    enabled: true
+    buffer: 3
+  angle:
+    enabled: true
+    buffer: 3
+  multi-target:
+    enabled: true
+    buffer: 2
+  autoclicker:
+    enabled: true
+    buffer: 2
+  criticals:
+    enabled: true
+    buffer: 4
+  autototem:
+    enabled: true
+    buffer: 2
+  fastbreak:
+    enabled: true
+    buffer: 3
+  nuker:
+    enabled: true
+    buffer: 1
+  fastplace:
+    enabled: true
+    buffer: 2
+  scaffold:
+    enabled: true
+    buffer: 8
+  fastuse:
+    enabled: true
+    buffer: 2
+  fastbow:
+    enabled: true
+    buffer: 3
+  cheststealer:
+    enabled: true
+    buffer: 2
+
 alerts:
   format: "&8[&cAC&8] &f%player% &7failed &c%check% &8(&7%detail%&8) &7VL &c%vl% &8| &7ping %ping%ms"
   log-to-console: true

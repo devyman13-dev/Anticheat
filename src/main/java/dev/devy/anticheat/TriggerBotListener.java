@@ -7,6 +7,9 @@ import java.util.Map;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.LivingEntity;
@@ -30,6 +33,8 @@ public final class TriggerBotListener implements Listener {
         boolean attackAwaitingSwing;
         boolean digging;
         int ignoreSwingsUntil;
+        int lastCooldownTick = -1;
+        Material lastWeapon;
     }
 
     private final AntiCheatPlugin plugin;
@@ -71,6 +76,8 @@ public final class TriggerBotListener implements Listener {
                 config.getInt("checks.same-delay.max-gap-ticks"),
                 sampleSize);
 
+        checkCooldown(player, state);
+
         int needed = Math.max(1, config.getInt("checks.hit-streak.hits"));
         if (config.getBoolean("checks.hit-streak.enabled") && streak % needed == 0) {
             plugin.flag(player, "TriggerBot (Streak)", streak + " hits, no misses");
@@ -85,6 +92,25 @@ public final class TriggerBotListener implements Listener {
                 plugin.flag(player, "TriggerBot (Delay)", "repeated " + (delay * 50) + "ms delay");
             }
         }
+    }
+
+    private void checkCooldown(Player player, State state) {
+        AttributeInstance speed = player.getAttribute(Attribute.ATTACK_SPEED);
+        Material weapon = player.getInventory().getItemInMainHand().getType();
+        int tick = Bukkit.getCurrentTick();
+        double cooldown = speed == null ? 0 : 20.0 / speed.getValue();
+        // Only slow weapons (swords, axes...) and only when the weapon did not change
+        if (cooldown >= 8 && weapon == state.lastWeapon && state.lastCooldownTick >= 0
+                && tick - state.lastCooldownTick <= 40 && plugin.enabled("cooldown-timing")) {
+            int hits = state.combat.recordCooldownHit(tick - state.lastCooldownTick, cooldown,
+                    plugin.getConfig().getInt("checks.cooldown-timing.sample-size"),
+                    plugin.getConfig().getInt("checks.cooldown-timing.min-matching"));
+            if (hits > 0) {
+                plugin.flag(player, "TriggerBot (Cooldown)", hits + " hits the instant it recharged");
+            }
+        }
+        state.lastWeapon = weapon;
+        state.lastCooldownTick = tick;
     }
 
     // A swing with no attack before it, and not explained by mining or dropping, is a miss.

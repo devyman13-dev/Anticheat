@@ -22,6 +22,15 @@ public class CombatTrackerTest {
             human.recordAttack(tick += gap, 200, 40, 10);
         }
         check(human.repeatedDelay(10, 8, 0) == -1, "varied delays pass");
+        CombatTracker bot = new CombatTracker();
+        int result = -1;
+        for (int i = 0; i < 10; i++) result = bot.recordCooldownHit(13, 12.5, 10, 8);
+        check(result == 10, "instant cooldown hits flag");
+        for (int i = 0; i < 30; i++) check(bot.recordCooldownHit(15, 12.5, 10, 8) == -1, "late hits pass");
+
+        for (int i = 0; i < 7; i++) check(bot.recordJumpReset(true, 8, 8) == -1, "needs full sample");
+        check(bot.recordJumpReset(true, 8, 8) == 8, "perfect jump resets flag");
+        for (int i = 0; i < 30; i++) check(bot.recordJumpReset(i % 5 != 0, 8, 8) == -1, "a missed jump passes");
         System.out.println("all tracker tests passed");
     }
 }

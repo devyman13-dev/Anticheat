@@ -30,6 +30,40 @@ public final class CombatTracker {
         return ++streak;
     }
 
+    private final Deque<Boolean> cooldownHits = new ArrayDeque<>();
+    private final Deque<Boolean> jumpResets = new ArrayDeque<>();
+
+    /**
+     * Records whether an attack landed as soon as the weapon recharged. Returns how many of a
+     * full sample did if that reaches minMatching (and clears the sample), otherwise -1.
+     */
+    public int recordCooldownHit(int gap, double cooldownTicks, int sampleSize, int minMatching) {
+        // 12.5 tick cooldown: a gap of 12 or 13 ticks is "instantly"
+        boolean instant = gap >= Math.floor(cooldownTicks) && gap <= Math.ceil(cooldownTicks);
+        return sample(cooldownHits, instant, sampleSize, minMatching);
+    }
+
+    /** Same idea for knockback: did the jump arrive on the first tick possible? */
+    public int recordJumpReset(boolean perfect, int sampleSize, int minMatching) {
+        return sample(jumpResets, perfect, sampleSize, minMatching);
+    }
+
+    private static int sample(Deque<Boolean> samples, boolean value, int size, int minMatching) {
+        samples.addLast(value);
+        while (samples.size() > size) {
+            samples.removeFirst();
+        }
+        if (samples.size() < size) {
+            return -1;
+        }
+        int matching = (int) samples.stream().filter(b -> b).count();
+        if (matching < minMatching) {
+            return -1;
+        }
+        samples.clear();
+        return matching;
+    }
+
     public void recordMiss() {
         streak = 0;
     }

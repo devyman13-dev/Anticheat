@@ -18,10 +18,40 @@ public final class AntiCheatPlugin extends JavaPlugin {
     private final Map<UUID, Map<String, Integer>> violations = new HashMap<>();
     private final Set<UUID> muted = new HashSet<>();
 
+    private final Map<UUID, Map<String, int[]>> buffers = new HashMap<>();
+
+    boolean enabled(String key) {
+        return getConfig().getBoolean("checks." + key + ".enabled");
+    }
+
+    /**
+     * One suspicious event. Alerts once checks.KEY.buffer of them happen,
+     * each within 30 seconds of the one before.
+     */
+    void fail(Player player, String key, String name, String detail) {
+        if (!enabled(key) || player.hasPermission("anticheat.bypass")) {
+            return;
+        }
+        int now = Bukkit.getCurrentTick();
+        int[] buffer = buffers.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>())
+                .computeIfAbsent(key, k -> new int[2]);
+        if (now - buffer[1] > 600) {
+            buffer[0] = 0;
+        }
+        buffer[1] = now;
+        if (++buffer[0] >= getConfig().getInt("checks." + key + ".buffer")) {
+            buffer[0] = 0;
+            flag(player, name, detail);
+        }
+    }
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
         getServer().getPluginManager().registerEvents(new TriggerBotListener(this), this);
+        getServer().getPluginManager().registerEvents(new MovementListener(this), this);
+        getServer().getPluginManager().registerEvents(new CombatListener(this), this);
+        getServer().getPluginManager().registerEvents(new WorldListener(this), this);
     }
 
     void flag(Player suspect, String check, String detail) {
@@ -49,6 +79,7 @@ public final class AntiCheatPlugin extends JavaPlugin {
 
     void forget(UUID player) {
         violations.remove(player);
+        buffers.remove(player);
     }
 
     @Override

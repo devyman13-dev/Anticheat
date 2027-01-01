@@ -1,6 +1,6 @@
 # AntiCheat
 
-Paper plugin for Minecraft 1.21+ (Java 21+). The built jar is in `dist/`.
+Paper plugin for Minecraft 1.21.4+ (Java 21+). The built jar is in `dist/`.
 
 ## Install
 Drop the jar into `plugins/` and restart the server.
@@ -16,7 +16,14 @@ Ops have both by default. `anticheat.bypass` skips all checks for a player.
 - `/ac reload` reloads config.yml
 
 ## Checks
-- **TriggerBot (Streak)**: 15 attacks in a row with no missed swing
-- **TriggerBot (Delay)**: 8 of the last 10 attack delays identical
+| Type | Checks |
+| --- | --- |
+| TriggerBot | hit streak, repeated delay, instant cooldown hits |
+| Combat | jump reset, reach, aim angle, multi-target, autoclicker, criticals, autototem, anti-knockback |
+| Movement | flight, speed, noslow, nofall, jesus, spider, step, timer |
+| World | fastbreak, nuker, fastplace, scaffold, fastuse, fastbow, cheststealer |
 
-A flag is a reason to watch a player, not proof. Thresholds are in `config.yml`.
+A flag is a reason to watch a player, not proof. Alerts only: nobody is kicked or banned.
+Toggle and tune each check in `config.yml`.
+
+Client-only cheats (ESP, tracers, fullbright, freecam) send nothing to the server and cannot be detected.
