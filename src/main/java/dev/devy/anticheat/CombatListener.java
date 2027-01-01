@@ -25,7 +25,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
-/** Reach, aim angle, multi-target, autoclicker, criticals and autototem. */
+/** Reach, aimassist, killaura, autoclicker, criticals and autototem. */
 public final class CombatListener implements Listener {
 
     private static final class State {
@@ -56,7 +56,7 @@ public final class CombatListener implements Listener {
         State state = state(player);
         int tick = Bukkit.getCurrentTick();
         if (state.attackTick == tick && state.target != target.getEntityId()) {
-            plugin.fail(player, "multi-target", "KillAura (Multi)", "two targets in one tick");
+            plugin.fail(player, "killaura", "KillAura", "two targets in one tick");
         }
         state.attackTick = tick;
         state.target = target.getEntityId();
@@ -80,7 +80,7 @@ public final class CombatListener implements Listener {
         Vector toTarget = box.getCenter().subtract(eye);
         double angle = Math.toDegrees(player.getEyeLocation().getDirection().angle(toTarget));
         if (distance > 1.5 && angle > 90) {
-            plugin.fail(player, "angle", "KillAura (Angle)", String.format("%.0f degrees off", angle));
+            plugin.fail(player, "aimassist", "AimAssist", String.format("%.0f degrees off", angle));
         }
     }
 

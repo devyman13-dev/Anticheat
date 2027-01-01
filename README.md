@@ -13,13 +13,14 @@ Ops have both by default. `anticheat.bypass` skips all checks for a player.
 
 ## Commands
 - `/ac alerts` toggles your alerts
+- `/ac client <player>` shows their client and mod channels
 - `/ac reload` reloads config.yml
 
 ## Checks
 | Type | Checks |
 | --- | --- |
 | TriggerBot | hit streak, repeated delay, instant cooldown hits |
-| Combat | jump reset, reach, aim angle, multi-target, autoclicker, criticals, autototem, anti-knockback |
+| Combat | jump reset, reach, aimassist, killaura, autoclicker, criticals, autototem, anti-knockback |
 | Movement | flight, speed, noslow, nofall, jesus, spider, step, timer |
 | X-ray | fake ores, flags players who dig to them |
 | World | fastbreak, nuker, fastplace, scaffold, fastuse, fastbow, cheststealer |

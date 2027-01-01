@@ -17,6 +17,7 @@ public final class AntiCheatPlugin extends JavaPlugin {
 
     private final Map<UUID, Map<String, Integer>> violations = new HashMap<>();
     private final Set<UUID> muted = new HashSet<>();
+    private ClientInfo clientInfo;
 
     private final Map<UUID, Map<String, int[]>> buffers = new HashMap<>();
 
@@ -53,6 +54,8 @@ public final class AntiCheatPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
         getServer().getPluginManager().registerEvents(new WorldListener(this), this);
         getServer().getPluginManager().registerEvents(new AntiXray(this), this);
+        clientInfo = new ClientInfo(this);
+        getServer().getPluginManager().registerEvents(clientInfo, this);
     }
 
     void flag(Player suspect, String check, String detail) {
@@ -66,8 +69,11 @@ public final class AntiCheatPlugin extends JavaPlugin {
                 .replace("%detail%", detail)
                 .replace("%vl%", Integer.toString(level))
                 .replace("%ping%", Integer.toString(suspect.getPing()));
-        Component message = LegacyComponentSerializer.legacyAmpersand().deserialize(text);
+        notifyStaff(text);
+    }
 
+    void notifyStaff(String text) {
+        Component message = colored(text);
         for (Player staff : Bukkit.getOnlinePlayers()) {
             if (staff.hasPermission("anticheat.alerts") && !muted.contains(staff.getUniqueId())) {
                 staff.sendMessage(message);
@@ -76,6 +82,10 @@ public final class AntiCheatPlugin extends JavaPlugin {
         if (getConfig().getBoolean("alerts.log-to-console")) {
             Bukkit.getConsoleSender().sendMessage(message);
         }
+    }
+
+    private static Component colored(String text) {
+        return LegacyComponentSerializer.legacyAmpersand().deserialize(text);
     }
 
     void forget(UUID player) {
@@ -95,12 +105,21 @@ public final class AntiCheatPlugin extends JavaPlugin {
             player.sendMessage("AntiCheat alerts " + (nowOn ? "on" : "off"));
             return true;
         }
+        if (sub.equals("client") && args.length > 1 && sender.hasPermission("anticheat.alerts")) {
+            Player target = Bukkit.getPlayerExact(args[1]);
+            if (target == null) {
+                sender.sendMessage("That player is not online");
+            } else {
+                sender.sendMessage(colored(clientInfo.describe(target)));
+            }
+            return true;
+        }
         if (sub.equals("reload") && sender.hasPermission("anticheat.admin")) {
             reloadConfig();
             sender.sendMessage("AntiCheat config reloaded");
             return true;
         }
-        sender.sendMessage("Usage: /" + label + " <alerts|reload>");
+        sender.sendMessage("Usage: /" + label + " <alerts|client|reload>");
         return true;
     }
 }

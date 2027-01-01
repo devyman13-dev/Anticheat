@@ -65,10 +65,10 @@ checks:
   reach:
     enabled: true
     buffer: 3
-  angle:
+  aimassist:
     enabled: true
     buffer: 3
-  multi-target:
+  killaura:
     enabled: true
     buffer: 2
   autoclicker:
@@ -110,6 +110,24 @@ antixray:
   # Flag a player who digs this many former fake ores within the last "window" rock blocks
   flag-after: 6
   window: 200
+
+# What joining players are running, as their client reports it
+client-info:
+  announce-on-join: true
+  # Text found in the brand -> friendly name. Add others once you see their brand.
+  names:
+    lunarclient: "Lunar Client"
+    badlion: "Badlion"
+    feather: "Feather"
+    labymod: "LabyMod"
+    neoforge: "NeoForge"
+    forge: "Forge"
+    fml: "Forge"
+    fabric: "Fabric"
+    quilt: "Quilt"
+    vanilla: "Vanilla"
+  # Brand text or mod channel names to mark in red, e.g. [wurst, meteor-client]
+  flagged: []
 
 alerts:
   format: "&8[&cAC&8] &f%player% &7failed &c%check% &8(&7%detail%&8) &7VL &c%vl% &8| &7ping %ping%ms"

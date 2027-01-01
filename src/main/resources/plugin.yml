@@ -1,5 +1,5 @@
 name: AntiCheat
-version: 0.3.0
+version: 0.4.0
 main: dev.devy.anticheat.AntiCheatPlugin
 api-version: '1.21.4'
 softdepend: [LuckPerms]
@@ -8,7 +8,7 @@ commands:
   anticheat:
     description: AntiCheat controls
     aliases: [ac]
-    usage: /anticheat <alerts|reload>
+    usage: /anticheat <alerts|client <player>|reload>
 
 permissions:
   anticheat.alerts:
